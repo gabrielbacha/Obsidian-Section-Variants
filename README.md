@@ -135,19 +135,21 @@ npm run lint
 
 Section Variants is licensed under the [Zero-Clause BSD license](LICENSE).
 
+Concurrent changes use Obsidian's native behavior. The runtime fixture compares a variants note with an ordinary Markdown note under the same save conditions; the plugin does not keep a separate merge ledger.
+
 ---
 
 <div align="center">
-  <h3>Made by <a href="https://mindfulapps.xyz/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=section_variants_readme_footer">Mindful Apps</a></h3>
+  <h3>Made by <a href="https://www.gabrielbacha.com/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=section_variants_readme_footer">Gabriel Bacha</a> at <a href="https://mindfulapps.xyz/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=section_variants_readme_footer">Mindful Apps</a></h3>
   <p>
     <a href="https://mindfulapps.xyz/section-variants/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=section_variants_readme_footer"><strong>Plugin page</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://mindfulapps.xyz/obsidian/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=section_variants_readme_footer"><strong>More Obsidian plugins</strong></a>
+    <a href="https://community.obsidian.md/plugins/section-variants"><strong>Obsidian Community</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://www.gabrielbacha.com/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=section_variants_readme_footer"><strong>Gabriel Bacha's website</strong></a>
+    <a href="https://basestudio.dev/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=section_variants_readme_footer"><strong>BaseStudio</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://mindfulapps.xyz/obsidian/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=section_variants_readme_footer"><strong>More Obsidian plugins</strong></a>
     &nbsp;·&nbsp;
     <a href="https://github.com/gabrielbacha/Obsidian-Section-Variants/issues/new?template=feature_request.yml"><strong>Request a feature</strong></a>
   </p>
 </div>
-
-Concurrent changes use Obsidian's native behavior. The runtime fixture compares a variants note with an ordinary Markdown note under the same save conditions; the plugin does not keep a separate merge ledger.
