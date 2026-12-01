@@ -114,6 +114,16 @@ Reading View maps fences only within Obsidian's reported source section and requ
 - HTML export keeps internal links and attachments as references; it does not bundle linked files.
 - Raw Markdown always retains every variant.
 
+## Use with AI agents
+
+This repo includes an [Agent Skill](skills/use-section-variants/SKILL.md) that teaches Claude Code, Codex, Cursor and other coding agents to write and edit Section Variants blocks without losing hidden variants or breaking the fences. Install it with:
+
+```bash
+npx skills add gabrielbacha/Obsidian-Section-Variants
+```
+
+Then ask your agent for, say, "three versions of this intro for different audiences, shown as columns."
+
 ## Development
 
 Requirements: Node.js 18 or newer and npm.

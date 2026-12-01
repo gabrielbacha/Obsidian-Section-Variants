@@ -1,0 +1,4 @@
+interface:
+  display_name: "Use Section Variants"
+  short_description: "Author safe Section Variants Markdown blocks"
+  default_prompt: "Use $use-section-variants to create or edit parallel Markdown variants in an Obsidian note."
