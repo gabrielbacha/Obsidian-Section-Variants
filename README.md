@@ -135,7 +135,7 @@ npm run lint
 
 ## License
 
-Section Variants is licensed under the [Zero-Clause BSD license](LICENSE).
+Section Variants is licensed under the [MIT License](LICENSE).
 
 Concurrent changes use Obsidian's native behavior. The runtime fixture compares a variants note with an ordinary Markdown note under the same save conditions; the plugin does not keep a separate merge ledger.
 
