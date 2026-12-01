@@ -7,6 +7,7 @@ export default defineConfig(
 		'node_modules',
 		'dist',
 		'esbuild.config.mjs',
+		'scripts/dev-vault.mjs',
 		'version-bump.mjs',
 		'validate-release.mjs',
 		// Build tooling, never bundled into the plugin.

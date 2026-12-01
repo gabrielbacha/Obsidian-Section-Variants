@@ -1,4 +1,5 @@
 import esbuild from 'esbuild';
+import { devVault } from './scripts/dev-vault.mjs';
 import process from 'process';
 import { builtinModules } from 'node:module';
 
@@ -15,6 +16,7 @@ const context = await esbuild.context({
 		js: banner,
 	},
 	entryPoints: ['src/main.ts'],
+	plugins: [devVault],
 	bundle: true,
 	external: [
 		'obsidian',
