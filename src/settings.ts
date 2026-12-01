@@ -6,7 +6,16 @@ import {
 } from 'obsidian';
 import { SectionVariantsSettings } from './core/state-model';
 import type SectionVariantsPlugin from './main';
-import { ABOUT_AND_FEEDBACK, BUG_REPORT_URL, FEATURE_REQUEST_URL, MORE_PLUGINS_URL, WEBSITE_URL } from './external-links';
+import {
+	ABOUT_AND_FEEDBACK,
+	BUG_REPORT_URL,
+	COMPANION_TOOLS,
+	FEATURE_REQUEST_URL,
+	GITHUB_REPO_URL,
+	MORE_PLUGINS_URL,
+	STAR_ON_GITHUB_LABEL,
+	WEBSITE_URL,
+} from './external-links';
 
 export class SectionVariantsSettingTab extends PluginSettingTab {
 	constructor(
@@ -79,6 +88,20 @@ export class SectionVariantsSettingTab extends PluginSettingTab {
 				'Show a Modified badge beside Reset to authored defaults when the current state differs.',
 				'showIndicators',
 			),
+			{
+				name: 'Also by Gabriel Bacha',
+				render: (setting) => { setting.setName('Also by Gabriel Bacha').setHeading(); },
+			},
+			...COMPANION_TOOLS.map((tool) => ({
+				name: tool.name,
+				desc: tool.description,
+				render: (setting: Setting) => {
+					setting
+						.setName(tool.name)
+						.setDesc(tool.description)
+						.addButton((button) => button.setButtonText(tool.label).onClick(() => openExternalLink(tool.url)));
+				},
+			})),
 		];
 	}
 
@@ -200,7 +223,8 @@ function renderAboutAndFeedback(setting: Setting): void {
 		.addButton((button) => button.setButtonText(ABOUT_AND_FEEDBACK.websiteLabel).setCta().onClick(() => openExternalLink(WEBSITE_URL)))
 		.addButton((button) => button.setButtonText(ABOUT_AND_FEEDBACK.morePluginsLabel).onClick(() => openExternalLink(MORE_PLUGINS_URL)))
 		.addButton((button) => button.setButtonText(ABOUT_AND_FEEDBACK.featureRequestLabel).onClick(() => openExternalLink(FEATURE_REQUEST_URL)))
-		.addButton((button) => button.setButtonText(ABOUT_AND_FEEDBACK.bugReportLabel).onClick(() => openExternalLink(BUG_REPORT_URL)));
+		.addButton((button) => button.setButtonText(ABOUT_AND_FEEDBACK.bugReportLabel).onClick(() => openExternalLink(BUG_REPORT_URL)))
+		.addButton((button) => button.setButtonText(STAR_ON_GITHUB_LABEL).onClick(() => openExternalLink(GITHUB_REPO_URL)));
 }
 
 function openExternalLink(url: string): void {
