@@ -14,7 +14,8 @@
 		"validate": "node validate-release.mjs",
 		"check": "npm run test && npm run test:browser && npm run build && npm run lint && npm run validate",
 		"version": "node version-bump.mjs && git add manifest.json versions.json",
-		"lint": "eslint ."
+		"lint": "eslint .",
+		"demo-clip": "node tests/demo-clip.mjs"
 	},
 	"keywords": [],
 	"author": "Gabriel Bacha",

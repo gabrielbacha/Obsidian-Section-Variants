@@ -17,6 +17,10 @@ Section Variants lets you switch, compare, and manage parallel versions of a Mar
   </p>
 </div>
 
+## Demo
+
+![Section Variants: one block switches from Customer to Executive to Technical, then Columns view shows all three side by side, and a few words are typed into the Executive column](demo.gif)
+
 ## Screenshots
 
 ### Compare variants side by side
