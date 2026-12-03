@@ -593,6 +593,18 @@ button.section-variants-empty-variant {
 	background: transparent;
 }
 
+/* Phones with Obsidian's floating navigation bar: the bar floats over the view
+ * bottom, and Obsidian publishes its height plus the safe area as
+ * --view-bottom-spacing. The status bar measurement above does not see it. */
+body.is-phone .section-variants-sticky-control {
+	bottom: calc(
+		max(
+				var(--section-variants-bottom-obstruction, 0px),
+				var(--view-bottom-spacing, env(safe-area-inset-bottom, 0px))
+			) + var(--size-4-2)
+	);
+}
+
 .section-variants-sticky-control > .section-variants-marker {
 	border-color: var(--interactive-accent);
 }
@@ -717,6 +729,61 @@ body.is-mobile .section-variants-reveal-controls {
 	.section-variants-reveal-controls {
 		max-width: min(75vw, 720px);
 		overflow-x: auto;
+	}
+}
+
+/*
+ * Without a fine hovering pointer the label bar is always shown, so it spans
+ * the block's width. A block name gets its own row and the bar sits below it;
+ * on the shared row the opaque bar covered the name.
+ */
+@media (hover: none), (pointer: coarse), (pointer: none) {
+	.section-variants-root.has-block-name {
+		--section-variants-name-row: calc(var(--font-ui-small) * 1.6);
+		--section-variants-name-gap: var(--size-2-2);
+	}
+
+	/* Reading view and Live Preview Columns: the name is inside the frame. */
+	.section-variants-content.has-block-name {
+		padding-block-start: calc(
+			var(--size-4-3) + var(--section-variants-name-row) +
+				var(--section-variants-name-gap) +
+				var(--section-variants-control-size) + 4px + var(--size-2-1)
+		);
+	}
+
+	.section-variants-block-name {
+		right: var(--size-4-3);
+		min-height: var(--section-variants-name-row);
+	}
+
+	/* The bar starts where the name row ends: frame top + frame padding + row. */
+	.section-variants-root.has-block-name:not(.section-variants-native-header)
+		> .section-variants-toolbar {
+		top: calc(
+			var(--section-variants-frame-top, var(--size-4-3)) + var(--size-4-3) +
+				var(--section-variants-name-row) + var(--section-variants-name-gap)
+		);
+	}
+
+	.section-variants-live-widget.has-block-name {
+		--section-variants-frame-top: var(--size-2-2);
+	}
+
+	/* Live Preview Toggle: the name is a plain row above the editor lines. */
+	.section-variants-native-header.has-block-name > .section-variants-native-block-name {
+		min-height: var(--section-variants-name-row);
+		margin-block-end: calc(
+			var(--section-variants-name-gap) + var(--section-variants-control-size) +
+				4px
+		);
+	}
+
+	.section-variants-native-header.has-block-name > .section-variants-toolbar {
+		top: calc(
+			var(--size-4-3) + var(--section-variants-name-row) +
+				var(--section-variants-name-gap)
+		);
 	}
 }
 

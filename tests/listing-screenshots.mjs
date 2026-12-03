@@ -184,7 +184,9 @@ try {
 	await page.evaluate(() => app.emulateMobile(true));
 	await page.waitForFunction(() => document.body.classList.contains('is-mobile'), undefined, { timeout: 30000 });
 	await setSize(450, 800);
-	await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'hover', value: 'none' }, { name: 'pointer', value: 'coarse' }] });
+	// Touch emulation is what makes `hover: none` and `pointer: coarse` match; emulated media features alone do not.
+	await session.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+	if (!await page.evaluate(() => matchMedia('(hover: none)').matches)) throw new Error('Touch emulation did not apply.');
 	await page.waitForTimeout(1500);
 	await focusMain();
 	await setTheme('moonstone');
@@ -193,17 +195,41 @@ try {
 	await page.waitForSelector('.section-variants-root', { timeout: 20000 });
 	await page.waitForTimeout(1000);
 
-	// Mobile 1: Toggle view, one audience at a time. (At this width the revealed label bar
-	// covers the block name, so it stays hidden here.)
+	// On touch the label bar is always shown. It must sit below the block name, never over it.
+	const assertNamesClear = view => page.evaluate(view => {
+		const roots = [...document.querySelectorAll('.section-variants-root.has-block-name')];
+		if (!roots.length) throw new Error(`${view}: no named blocks rendered.`);
+		for (const root of roots) {
+			const name = root.querySelector(':scope > .section-variants-native-block-name, :scope > .section-variants-content > .section-variants-block-name');
+			const bar = root.querySelector(':scope > .section-variants-toolbar');
+			const n = name.getBoundingClientRect();
+			const b = bar.getBoundingClientRect();
+			if (b.top < n.bottom && b.left < n.right) throw new Error(`${view}: label bar overlaps block name "${name.textContent}" (name ${Math.round(n.top)}-${Math.round(n.bottom)}, bar from ${Math.round(b.top)}).`);
+		}
+		return roots.length;
+	}, view);
+
+	// Mobile 1: Toggle view, one audience at a time.
 	await setView(HERO, 0);
 	await page.waitForTimeout(800);
 	await scrollTo('Launch brief: Inkwell for teams', 200);
+	console.log('PASS: block names clear of label bars in Toggle view:', await assertNamesClear('Toggle'));
+	// The note's sticky control must clear Obsidian's floating navigation bar.
+	const stickyGap = await page.evaluate(() => {
+		const sticky = document.querySelector('.section-variants-sticky-control');
+		const nav = document.querySelector('.mobile-navbar');
+		if (!sticky || !nav) throw new Error('Sticky control or mobile navigation bar not found.');
+		return Math.round(nav.getBoundingClientRect().top - sticky.getBoundingClientRect().bottom);
+	});
+	if (stickyGap < 0) throw new Error(`Sticky control sits ${-stickyGap}px under the navigation bar.`);
+	console.log('PASS: sticky control clears the navigation bar by', stickyGap, 'px');
 	await shot('mobile-1', { x: 225, y: 4 });
 
 	// Mobile 2: Columns stack on a narrow screen.
 	await setView(HERO, 1);
 	await page.waitForTimeout(800);
 	await scrollTo('Launch brief: Inkwell for teams', 200);
+	console.log('PASS: block names clear of label bars in Columns view:', await assertNamesClear('Columns'));
 	await shot('mobile-2', { x: 225, y: 4 });
 	await page.evaluate(() => app.emulateMobile(false));
 } finally {
