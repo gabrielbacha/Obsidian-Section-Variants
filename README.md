@@ -130,7 +130,7 @@ Then ask your agent for, say, "three versions of this intro for different audien
 
 ## Development
 
-Requirements: Node.js 18 or newer and npm.
+Requirements: Node.js 20.19 or newer and npm.
 
 ```bash
 npm install
